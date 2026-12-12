@@ -134,6 +134,9 @@ select.tipo-select{width:100%;background:var(--bg-raised);border:1px solid var(-
 /* history table */
 table.hist{width:100%;border-collapse:collapse;font-size:12.5px;}
 table.hist td.mono{font-family:'JetBrains Mono',monospace;}
+table.hist td.datecell{white-space:nowrap;font-size:11.5px;line-height:1.3;color:var(--text-dim);}
+.pill{white-space:nowrap;}
+table.hist{font-size:12px;}
 table.hist th{text-align:left;color:var(--text-faint);font-weight:500;text-transform:uppercase;font-size:10.5px;letter-spacing:.4px;padding:6px 8px;border-bottom:1px solid var(--border);}
 table.hist td{padding:8px 8px;border-bottom:1px solid rgba(255,255,255,0.03);vertical-align:middle;}
 .pill{display:inline-block;font-size:10.5px;padding:2px 7px;border-radius:100px;margin-right:3px;margin-bottom:2px;color:#14171a;font-weight:600;}
@@ -148,22 +151,58 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
 .print-actions{display:flex;gap:10px;margin-bottom:16px;}
 .print-btn{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--text-dim);font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;font-size:12.5px;padding:10px;border-radius:8px;cursor:pointer;transition:.12s;}
 .print-btn:hover{color:var(--text);border-color:var(--gym);}
-.print-report{display:none;}
+.backup-btns{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;}
+.backup-area{width:100%;min-height:110px;background:var(--bg-raised);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px;font-family:'JetBrains Mono',monospace;font-size:11px;resize:vertical;}
+.backup-area::placeholder{color:var(--text-faint);}
+.extras-title{margin:18px 0 10px;font-size:11.5px;color:var(--text-faint);text-transform:uppercase;letter-spacing:.4px;}
+.field-lbl{font-size:13px;font-weight:600;margin-bottom:8px;}
+.report-overlay{display:none;position:fixed;inset:0;z-index:100;background:#fff;color:#111;overflow:auto;padding:18px 16px 60px;-webkit-overflow-scrolling:touch;}
+.report-overlay.open{display:block;}
+.report-bar{display:flex;gap:8px;margin-bottom:16px;position:sticky;top:0;background:#fff;padding:6px 0 10px;}
+.report-bar button{flex:1;border:1px solid #bbb;background:#f4f4f4;color:#111;border-radius:8px;padding:10px 6px;font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.5px;text-transform:uppercase;font-size:12.5px;cursor:pointer;}
+.pr-title{font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;margin:0;}
+.pr-range{color:#555;font-size:13px;margin:2px 0 18px;}
+.pr-stats{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap;}
+.pr-stat{border:1px solid #ccc;border-radius:6px;padding:8px 14px;}
+.pr-stat .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;}
+.pr-stat .l{font-size:10.5px;text-transform:uppercase;color:#555;}
+.pr-section-title{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;margin:18px 0 8px;border-bottom:1px solid #ccc;padding-bottom:4px;}
+table.pr-table{width:100%;border-collapse:collapse;font-size:11.5px;}
+table.pr-table th{text-align:left;border-bottom:1px solid #999;padding:5px 6px;font-size:10px;text-transform:uppercase;color:#555;}
+table.pr-table td{padding:5px 6px;border-bottom:1px solid #ddd;}
 @media print{
-  body *{visibility:hidden;}
-  .print-report, .print-report *{visibility:visible;}
-  .print-report{display:block;position:absolute;top:0;left:0;width:100%;padding:10px 0;}
-  .pr-title{font-family:'Oswald',sans-serif;font-size:24px;font-weight:700;text-transform:uppercase;margin:0;}
-  .pr-range{color:#555;font-size:13px;margin:2px 0 18px;}
-  .pr-stats{display:flex;gap:14px;margin-bottom:20px;flex-wrap:wrap;}
-  .pr-stat{border:1px solid #ccc;border-radius:6px;padding:8px 14px;}
-  .pr-stat .v{font-family:'JetBrains Mono',monospace;font-size:18px;font-weight:700;}
-  .pr-stat .l{font-size:10.5px;text-transform:uppercase;color:#555;}
-  .pr-section-title{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:13px;margin:18px 0 8px;border-bottom:1px solid #ccc;padding-bottom:4px;}
-  table.pr-table{width:100%;border-collapse:collapse;font-size:11.5px;}
-  table.pr-table th{text-align:left;border-bottom:1px solid #999;padding:5px 6px;font-size:10px;text-transform:uppercase;color:#555;}
-  table.pr-table td{padding:5px 6px;border-bottom:1px solid #ddd;}
+  body{background:#fff !important;}
+  .wrap{display:none !important;}
+  .report-bar{display:none !important;}
+  .report-overlay{position:static;display:block;padding:0;overflow:visible;}
 }
+.pills{display:flex;gap:8px;flex-wrap:wrap;}
+.phrase{margin:-8px 0 18px;padding:12px 16px;border-left:3px solid var(--gym);background:linear-gradient(90deg,rgba(232,163,61,0.08),transparent);border-radius:0 8px 8px 0;font-size:14px;color:var(--text);font-style:italic;line-height:1.45;}
+.goal-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:13px;color:var(--text-dim);}
+.goal-top b{color:var(--text);font-family:'JetBrains Mono',monospace;}
+.goal-ctl button{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:var(--bg-raised);color:var(--text);font-size:16px;cursor:pointer;margin-left:6px;}
+.goal-track{height:10px;background:var(--bg-raised);border-radius:8px;overflow:hidden;margin-bottom:16px;}
+.goal-fill{height:100%;background:var(--gym);border-radius:8px;transition:width .3s;}
+.goal-fill.done{background:var(--deficit);}
+.trend-tabs{display:flex;gap:6px;margin-bottom:14px;}
+.trend-tabs button{flex:1;background:var(--bg-raised);border:1px solid var(--border);color:var(--text-dim);border-radius:100px;padding:7px 4px;font-size:12px;cursor:pointer;}
+.trend-tabs button.on{color:#14171a;font-weight:600;border-color:transparent;background:var(--gym);}
+.trend-chart{display:flex;align-items:flex-end;gap:5px;height:120px;}
+.trend-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;}
+.trend-val{font-size:9.5px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;margin-bottom:3px;white-space:nowrap;}
+.trend-bar{width:100%;border-radius:3px 3px 0 0;min-height:2px;}
+.trend-lbl{font-size:9px;color:var(--text-faint);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+.nota-area{width:100%;margin-top:14px;min-height:60px;background:var(--bg-raised);border:1px solid var(--border);color:var(--text);border-radius:8px;padding:10px;font-family:'Inter',sans-serif;font-size:13px;resize:vertical;}
+.nota-area::placeholder{color:var(--text-faint);}
+#histWrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+table.hist th,table.hist td{padding-left:5px;padding-right:5px;}
+.nota-txt{font-size:12px;color:var(--text-dim);margin-top:6px;font-style:italic;line-height:1.4;}
+.hrow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.05);}
+.hdate{width:44px;flex-shrink:0;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--text-faint);line-height:1.35;text-transform:uppercase;}
+.hdate b{font-size:13px;color:var(--text);}
+.hbody{flex:1;min-width:0;}
+.hpills{display:flex;flex-wrap:wrap;gap:4px;}
+.hpills .pill{margin:0;}
 </style>
 </head>
 <body>
@@ -174,15 +213,23 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
       <div class="brand">BIT<span>Á</span>CORA</div>
       <div class="today-date" id="todayLabel"></div>
     </div>
-    <div class="streak-pill">
-      <span class="num" id="streakNum">0</span>
-      <span class="lbl">días seguidos anotando</span>
+    <div class="pills">
+      <div class="streak-pill">
+        <span class="num" id="streakNum">0</span>
+        <span class="lbl">días seguidos anotando</span>
+      </div>
+      <div class="streak-pill">
+        <span class="num" id="weekStreakNum">0</span>
+        <span class="lbl">semanas seguidas con meta de gym</span>
+      </div>
     </div>
   </header>
 
+  <div class="phrase" id="phraseBox"></div>
+
   <div class="print-actions">
-    <button class="print-btn" onclick="printReport('week')">🖨 Imprimir semana</button>
-    <button class="print-btn" onclick="printReport('month')">🖨 Imprimir mes</button>
+    <button class="print-btn" onclick="printReport('week')">Reporte de la semana</button>
+    <button class="print-btn" onclick="printReport('month')">Reporte del mes</button>
   </div>
 
   <!-- REGISTRO -->
@@ -202,19 +249,17 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
         </div>
       </div>
 
-      <div class="toggle-block" id="block-creatina" style="--accent-color:var(--creatina)">
-        <div class="toggle-head" onclick="toggleBlock('creatina')">
-          <span class="name"><span class="dot"></span>Creatina</span>
-          <span class="switch"></span>
-        </div>
-      </div>
-
       <div class="toggle-block" id="block-cardio" style="--accent-color:var(--cardio)">
         <div class="toggle-head" onclick="toggleBlock('cardio')">
           <span class="name"><span class="dot"></span>Cardio</span>
           <span class="switch"></span>
         </div>
         <div class="toggle-extra">
+          <select class="tipo-select" id="cardioTipo" style="margin-bottom:8px">
+            <option value="caminata">Caminata</option>
+            <option value="correr">Correr</option>
+            <option value="otro">Otro</option>
+          </select>
           <input class="km-input" type="number" min="0" step="0.1" id="cardioKm" placeholder="Kilómetros">
         </div>
       </div>
@@ -226,6 +271,18 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
         </div>
         <div class="toggle-extra">
           <div class="muscle-chips" id="muscleChips"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="extras-title">Extras · se anotan pero no cambian el color de la constancia</div>
+    <div class="toggle-grid">
+
+      <div class="toggle-block" id="block-creatina" style="--accent-color:var(--creatina)">
+        <div class="toggle-head" onclick="toggleBlock('creatina')">
+          <span class="name"><span class="dot"></span>Creatina</span>
+          <span class="switch"></span>
         </div>
       </div>
 
@@ -242,7 +299,19 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
         </div>
       </div>
 
+      <div class="toggle-block" style="--accent-color:var(--cardio)">
+        <div class="field-lbl">Pasos</div>
+        <input class="km-input" type="number" min="0" step="100" id="pasosInput" placeholder="Meta: 10.000">
+      </div>
+
+      <div class="toggle-block" style="--accent-color:var(--cardio)">
+        <div class="field-lbl">Agua (litros)</div>
+        <input class="km-input" type="number" min="0" step="0.25" id="aguaInput" placeholder="Ej: 2">
+      </div>
+
     </div>
+
+    <textarea class="nota-area" id="notaInput" maxlength="240" placeholder="Nota del día (opcional): cómo te sentiste, qué hiciste, dolores, logros…"></textarea>
 
     <button class="save-btn" onclick="saveEntry()">Guardar día</button>
     <div class="save-note" id="saveNote"></div>
@@ -251,6 +320,8 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
   <!-- RESUMEN SEMANAL -->
   <div class="card">
     <h2><span class="bar"></span>Semana actual</h2>
+    <div class="goal-top"><span id="goalTxt"></span><span class="goal-ctl"><span style="font-size:11px">meta de gym</span><button onclick="setMeta(-1)">−</button><button onclick="setMeta(1)">+</button></span></div>
+    <div class="goal-track"><div class="goal-fill" id="goalFill"></div></div>
     <div class="stat-grid" id="weekStats"></div>
   </div>
 
@@ -277,6 +348,17 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
     </div>
   </div>
 
+  <!-- TENDENCIA -->
+  <div class="card">
+    <h2><span class="bar"></span>Tendencia (últimas 12 semanas)</h2>
+    <div class="trend-tabs" id="trendTabs">
+      <button data-m="pasos" onclick="setTrend('pasos')">Pasos</button>
+      <button data-m="km" onclick="setTrend('km')">Cardio km</button>
+      <button data-m="gym" onclick="setTrend('gym')">Días de gym</button>
+    </div>
+    <div class="trend-chart" id="trendChart"></div>
+  </div>
+
   <!-- VOLEY + CARDIO -->
   <div class="two-col">
     <div class="card">
@@ -295,10 +377,29 @@ footer.foot{text-align:center;color:var(--text-faint);font-size:11.5px;margin-to
     <div id="histWrap"></div>
   </div>
 
+  <!-- BACKUP -->
+  <div class="card">
+    <h2><span class="bar"></span>Backup de datos</h2>
+    <div class="backup-btns">
+      <button class="print-btn" onclick="backupCopy()">Copiar backup</button>
+      <button class="print-btn" onclick="backupDownload()">Descargar .json</button>
+      <button class="print-btn" onclick="backupImport()">Importar</button>
+    </div>
+    <textarea id="backupArea" class="backup-area" placeholder="Acá aparece el backup al exportar. Para importar, pegá el backup acá y tocá Importar."></textarea>
+    <div class="save-note" id="backupMsg" style="height:auto;min-height:14px"></div>
+  </div>
+
   <footer class="foot">Se guarda automáticamente. No se envía a ningún servidor.</footer>
 </div>
 
-<div class="print-report" id="printReport"></div>
+<div class="report-overlay" id="reportOverlay">
+  <div class="report-bar">
+    <button onclick="window.print()">Imprimir / PDF</button>
+    <button onclick="copyReport()">Copiar texto</button>
+    <button onclick="closeReport()">Cerrar</button>
+  </div>
+  <div id="printReport"></div>
+</div>
 
 <script>
 /* ---------- datos base ---------- */
@@ -360,12 +461,63 @@ const MONTHS = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto
 /* ---------- almacenamiento ---------- */
 async function loadEntries(){
   try{
-    const raw = await storageGet(STORE_KEY);
+    let raw = await storageGet(STORE_KEY);
+    // versión anterior de la app guardaba bajo otra clave
+    if(!raw) raw = await storageGet('bitacora_entries_v1');
     entries = raw ? JSON.parse(raw) : {};
   }catch(e){ entries = {}; }
 }
 async function persist(){
   await storageSet(STORE_KEY, JSON.stringify(entries));
+}
+
+/* ---------- backup: exportar / importar ---------- */
+function backupText(){
+  return JSON.stringify({app:'bitacora', exportado:todayStr(), entries:entries}, null, 1);
+}
+function backupMsg(t){
+  const el = document.getElementById('backupMsg');
+  el.textContent = t;
+  setTimeout(()=>{ if(el.textContent===t) el.textContent=''; }, 4000);
+}
+function backupShow(){
+  const ta = document.getElementById('backupArea');
+  ta.value = backupText();
+  ta.focus(); ta.select();
+  backupMsg(Object.keys(entries).length+' días en el backup. Mantené apretado y copiá si el botón no anda.');
+}
+async function backupCopy(){
+  backupShow();
+  try{
+    await navigator.clipboard.writeText(document.getElementById('backupArea').value);
+    backupMsg('Copiado ✓ ('+Object.keys(entries).length+' días). Pegalo en Notas o WhatsApp.');
+  }catch(e){ /* queda el texto seleccionado para copiar a mano */ }
+}
+function backupDownload(){
+  const blob = new Blob([backupText()], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'bitacora-backup-'+todayStr()+'.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  backupMsg('Descarga iniciada. Si no aparece, usá "Copiar".');
+}
+async function backupImport(){
+  const txt = document.getElementById('backupArea').value.trim();
+  if(!txt){ backupMsg('Pegá primero el backup en el cuadro.'); return; }
+  try{
+    const data = JSON.parse(txt);
+    const incoming = data.entries || data;
+    const keys = Object.keys(incoming);
+    if(!keys.length || !/^\d{4}-\d{2}-\d{2}$/.test(keys[0])) throw new Error('formato');
+    if(!confirm('Se van a combinar '+keys.length+' días con tus registros actuales (si coincide la fecha, gana el importado). ¿Seguir?')) return;
+    entries = Object.assign({}, entries, incoming);
+    await persist();
+    renderAll();
+    loadFormForDate(document.getElementById('entryDate').value || todayStr());
+    backupMsg('Importado ✓ ('+keys.length+' días).');
+  }catch(e){
+    backupMsg('No pude leer ese texto. Pegá el backup completo.');
+  }
 }
 
 /* ---------- UI: bloques toggle ---------- */
@@ -398,7 +550,11 @@ function resetForm(){
   ['deficit','creatina','cardio','gym','voley'].forEach(n=>document.getElementById('block-'+n).classList.remove('on'));
   document.querySelectorAll('.mchip').forEach(c=>{c.classList.remove('sel'); c.style.background='';});
   document.getElementById('cardioKm').value='';
+  document.getElementById('cardioTipo').value='caminata';
   document.getElementById('voleyTipo').value='entreno';
+  document.getElementById('pasosInput').value='';
+  document.getElementById('aguaInput').value='';
+  document.getElementById('notaInput').value='';
 }
 
 function loadFormForDate(dateStr){
@@ -410,6 +566,7 @@ function loadFormForDate(dateStr){
   if(e.cardio && e.cardio.done){
     activeBlocks.cardio=true; document.getElementById('block-cardio').classList.add('on');
     document.getElementById('cardioKm').value = e.cardio.km || '';
+    document.getElementById('cardioTipo').value = e.cardio.tipo || 'caminata';
   }
   if(e.gym && e.gym.done){
     activeBlocks.gym=true; document.getElementById('block-gym').classList.add('on');
@@ -426,6 +583,9 @@ function loadFormForDate(dateStr){
     activeBlocks.voley=true; document.getElementById('block-voley').classList.add('on');
     document.getElementById('voleyTipo').value = e.voley.tipo || 'entreno';
   }
+  document.getElementById('pasosInput').value = e.pasos || '';
+  document.getElementById('aguaInput').value = e.agua || '';
+  document.getElementById('notaInput').value = e.nota || '';
 }
 
 async function saveEntry(){
@@ -433,7 +593,10 @@ async function saveEntry(){
   const entry = {
     deficit: !!activeBlocks.deficit,
     creatina: !!activeBlocks.creatina,
-    cardio: { done: !!activeBlocks.cardio, km: activeBlocks.cardio ? (parseFloat(document.getElementById('cardioKm').value)||0) : 0 },
+    cardio: { done: !!activeBlocks.cardio, km: activeBlocks.cardio ? (parseFloat(document.getElementById('cardioKm').value)||0) : 0, tipo: activeBlocks.cardio ? document.getElementById('cardioTipo').value : null },
+    pasos: parseInt(document.getElementById('pasosInput').value)||0,
+    agua: parseFloat(document.getElementById('aguaInput').value)||0,
+    nota: document.getElementById('notaInput').value.trim(),
     gym: { done: !!activeBlocks.gym, muscles: activeBlocks.gym ? [...selectedMuscles] : [] },
     voley: { done: !!activeBlocks.voley, tipo: activeBlocks.voley ? document.getElementById('voleyTipo').value : null }
   };
@@ -469,13 +632,23 @@ function renderStreak(){
     else break;
   }
   document.getElementById('streakNum').textContent = count;
+
+  // semanas seguidas cumpliendo la meta de gym (la semana en curso suma si ya la cumpliste, pero no corta la racha si todavía no)
+  let w = startOfWeek(new Date());
+  let weeks = 0;
+  if(gymDaysInWeek(w) >= settings.metaGym) weeks++;
+  for(let i=0;i<520;i++){
+    w = new Date(w); w.setDate(w.getDate()-7);
+    if(gymDaysInWeek(w) >= settings.metaGym) weeks++; else break;
+  }
+  document.getElementById('weekStreakNum').textContent = weeks;
 }
 
 /* ---------- render: semana ---------- */
 function renderWeek(){
   const now = new Date();
   const start = startOfWeek(now);
-  let gymDays=0, cardioKm=0, voleySessions=0, deficitDays=0, creatinaDays=0, daysLogged=0;
+  let gymDays=0, cardioKm=0, voleySessions=0, deficitDays=0, creatinaDays=0, daysLogged=0, pasosSum=0, pasosDays=0, pasos10k=0, aguaSum=0, aguaDays=0;
   for(let i=0;i<7;i++){
     const d = new Date(start); d.setDate(start.getDate()+i);
     if(d > now) continue;
@@ -488,6 +661,8 @@ function renderWeek(){
     if(e.voley && e.voley.done) voleySessions++;
     if(e.deficit) deficitDays++;
     if(e.creatina) creatinaDays++;
+    if(e.pasos){ pasosSum+=e.pasos; pasosDays++; if(e.pasos>=10000) pasos10k++; }
+    if(e.agua){ aguaSum+=e.agua; aguaDays++; }
   }
   const diasTranscurridos = Math.min(7, daysBetween(now,start)+1);
   const stats = [
@@ -495,7 +670,10 @@ function renderWeek(){
     {v:cardioKm.toFixed(1)+' km', l:'Cardio'},
     {v:voleySessions, l:'Sesiones vóley'},
     {v:deficitDays+'/'+diasTranscurridos, l:'Días con déficit'},
-    {v:creatinaDays+'/'+diasTranscurridos, l:'Días con creatina'}
+    {v:creatinaDays+'/'+diasTranscurridos, l:'Días con creatina'},
+    {v:pasos10k+'/'+diasTranscurridos, l:'Días con 10.000 pasos'},
+    {v:pasosDays ? Math.round(pasosSum/pasosDays).toLocaleString('es-AR') : '—', l:'Pasos promedio'},
+    {v:aguaDays ? (aguaSum/aguaDays).toFixed(1)+' L' : '—', l:'Agua promedio'}
   ];
   const wrap = document.getElementById('weekStats');
   wrap.innerHTML = '';
@@ -565,15 +743,13 @@ function renderMuscleBalance(){
 function activityLevel(e){
   if(!e) return 0;
   let n = 0;
+  // solo cuentan déficit, cardio y gym (creatina, vóley, agua y pasos son extras)
   if(e.deficit) n++;
-  if(e.creatina) n++;
   if(e.cardio && e.cardio.done) n++;
   if(e.gym && e.gym.done) n++;
-  if(e.voley && e.voley.done) n++;
   if(n===0) return 0;
   if(n===1) return 1;
-  if(n===2) return 2;
-  if(n<=3) return 3;
+  if(n===2) return 3;
   return 4;
 }
 function renderHeatmap(){
@@ -668,120 +844,286 @@ function muscleColorVar(name){
   const m = MUSCLES.find(x=>x.k===name);
   return m ? 'var('+m.c+')' : 'var(--bg-raised)';
 }
+let histLimit = 30;
+function dayPills(e){
+  let out='';
+  if(e.deficit) out+='<span class="pill" style="background:var(--deficit)">déficit</span>';
+  if(e.cardio && e.cardio.done){
+    const tipo = (e.cardio.tipo && e.cardio.tipo!=='otro') ? e.cardio.tipo+' ' : 'cardio ';
+    out+='<span class="pill" style="background:var(--cardio)">'+tipo+e.cardio.km+' km</span>';
+  }
+  if(e.gym && e.gym.done){
+    const ms = (e.gym.muscles||[]);
+    out += ms.length ? ms.map(m=>'<span class="pill" style="background:'+muscleColorVar(m)+'">'+m+'</span>').join('') : '<span class="pill" style="background:var(--gym)">gym</span>';
+  }
+  if(e.creatina) out+='<span class="pill" style="background:var(--creatina)">creatina</span>';
+  if(e.voley && e.voley.done) out+='<span class="pill" style="background:var(--voley)">vóley '+(e.voley.tipo==='partido'?'partido':'entreno')+'</span>';
+  if(e.pasos) out+='<span class="pill" style="background:'+(e.pasos>=10000?'#5b8d4a':'var(--text-faint)')+'">'+e.pasos.toLocaleString('es-AR')+' pasos</span>';
+  if(e.agua) out+='<span class="pill" style="background:#3f8fa3">'+e.agua+' L agua</span>';
+  return out || '<span class="pill neutral">sin actividad</span>';
+}
 function renderHistory(){
   const wrap = document.getElementById('histWrap');
-  const dates = Object.keys(entries).sort().reverse().slice(0,30);
+  const all = Object.keys(entries).sort().reverse();
+  const dates = all.slice(0,histLimit);
   if(dates.length===0){
     wrap.innerHTML = '<div class="empty-hist">Todavía no registraste ningún día. Empezá arriba ↑</div>';
     return;
   }
-  let html = '<table class="hist"><thead><tr><th>Fecha</th><th>Déficit</th><th>Creatina</th><th>Cardio</th><th>Gym</th><th>Vóley</th><th></th></tr></thead><tbody>';
+  let html = '';
   dates.forEach(ds=>{
     const e = entries[ds];
-    html += '<tr>';
-    html += '<td class="mono">'+ds+'</td>';
-    html += '<td>'+(e.deficit ? '<span class="pill" style="background:var(--deficit)">sí</span>' : '<span class="pill neutral">—</span>')+'</td>';
-    html += '<td>'+(e.creatina ? '<span class="pill" style="background:var(--creatina)">sí</span>' : '<span class="pill neutral">—</span>')+'</td>';
-    html += '<td>'+((e.cardio&&e.cardio.done) ? '<span class="pill" style="background:var(--cardio)">'+e.cardio.km+' km</span>' : '<span class="pill neutral">—</span>')+'</td>';
-    if(e.gym && e.gym.done && e.gym.muscles && e.gym.muscles.length){
-      html += '<td>'+e.gym.muscles.map(m=>'<span class="pill" style="background:'+muscleColorVar(m)+'">'+m+'</span>').join('')+'</td>';
-    } else {
-      html += '<td><span class="pill neutral">—</span></td>';
-    }
-    html += '<td>'+((e.voley&&e.voley.done) ? '<span class="pill" style="background:var(--voley)">'+(e.voley.tipo==='partido'?'partido':'entreno')+'</span>' : '<span class="pill neutral">—</span>')+'</td>';
-    html += '<td><button class="del-btn" onclick="deleteEntry(&quot;'+ds+'&quot;)" title="Borrar">\u2715</button></td>';
-    html += '</tr>';
+    const dd = parseDate(ds);
+    html += '<div class="hrow"><div class="hdate">'+DOW[dd.getDay()]+'<br><b>'+dd.getDate()+'/'+(dd.getMonth()+1)+'</b></div>'
+      + '<div class="hbody"><div class="hpills">'+dayPills(e)+'</div>'
+      + (e.nota ? '<div class="nota-txt">'+esc(e.nota)+'</div>' : '')
+      + '</div><button class="del-btn" onclick="deleteEntry(&quot;'+ds+'&quot;)" title="Borrar">\u2715</button></div>';
   });
-  html += '</tbody></table>';
+  if(all.length>histLimit){
+    html += '<button class="print-btn" style="width:100%;margin-top:12px" onclick="histLimit+=60;renderHistory()">Ver más ('+(all.length-histLimit)+' días anteriores)</button>';
+  }
   wrap.innerHTML = html;
 }
 
-/* ---------- render all ---------- */
+/* ---------- utilidades ---------- */
+function esc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+/* ---------- ajustes (meta de gym) ---------- */
+let settings = { metaGym: 5 };
+async function loadSettings(){
+  try{
+    const raw = await storageGet('settings');
+    if(raw){ const o = JSON.parse(raw); if(o && o.metaGym) settings.metaGym = o.metaGym; }
+  }catch(e){}
+}
+async function setMeta(delta){
+  settings.metaGym = Math.max(1, Math.min(7, settings.metaGym + delta));
+  await storageSet('settings', JSON.stringify(settings));
+  renderGoal(); renderStreak();
+}
+function gymDaysInWeek(weekStart){
+  let n = 0;
+  for(let i=0;i<7;i++){
+    const d = new Date(weekStart); d.setDate(weekStart.getDate()+i);
+    const e = entries[fmtDate(d)];
+    if(e && e.gym && e.gym.done) n++;
+  }
+  return n;
+}
+function renderGoal(){
+  const n = gymDaysInWeek(startOfWeek(new Date()));
+  const meta = settings.metaGym;
+  document.getElementById('goalTxt').innerHTML = 'Gym esta semana: <b>'+n+' / '+meta+'</b>';
+  const fill = document.getElementById('goalFill');
+  fill.style.width = Math.min(100, (n/meta)*100)+'%';
+  fill.classList.toggle('done', n>=meta);
+}
+
+/* ---------- frase del día ---------- */
+const FRASES = [
+  'No hace falta motivación: alcanza con presentarte.',
+  'Un día más de constancia pesa más que un mes de ganas.',
+  'Lo que hacés hoy es lo que tu cuerpo te devuelve mañana.',
+  'Hacelo imperfecto, pero hacelo.',
+  'Tu yo del futuro ya te está agradeciendo.',
+  'La disciplina es una forma muy linda de quererte.',
+  'Poquito cada día termina siendo muchísimo.',
+  'No hace falta que sea épico, tiene que ser constante.',
+  'Cada serie cuenta, incluso la que no tenías ganas de hacer.',
+  'Venís construyendo algo que nadie te puede sacar.',
+  'Hoy es un buen día para sumar otra marca al registro.',
+  'Cuerpo fuerte, cabeza tranquila.',
+  'El progreso no hace ruido, pero se nota.',
+  'Si hoy cuesta, es porque estás creciendo.',
+  'Un paso, una serie, un vaso de agua: todo suma.',
+  'Entrená para sentirte bien, no para cumplir.',
+  'Descansar también es parte del plan.',
+  'No compares tu capítulo 10 con el capítulo 2 de otra persona.',
+  'Lo difícil es empezar, y vos ya sabés cómo se hace.',
+  'Hoy elegís quién querés ser dentro de seis meses.',
+  'Las rachas se arman un día a la vez.',
+  'Tu constancia ya es un logro.',
+  'A veces avanzar es simplemente no soltar.',
+  'Mejor un entreno corto que ninguno.',
+  'Tomate el día en serio, pero tratate con cariño.',
+  'Cada kilómetro es un “sí” que te das.',
+  'Dejá que el hábito haga el trabajo pesado.',
+  'Un buen día no se espera, se arma.',
+  'La fuerza también se entrena en los días grises.',
+  'Lo que anotás se queda, y lo que se queda mejora.',
+  'Vení como estés: lo importante es venir.',
+  'Cuidarte hoy es ahorrarle trabajo a tu futuro.',
+  'Metele con ganas, pero sin castigo.',
+  'En la cancha y en el gym, se gana con repetición.',
+  'Hoy toca pelearla un poco; mañana lo agradecés.',
+  'Tu ritmo también es válido.',
+  'No es magia, es repetición.',
+  'Respirá, apuntá bien y seguí.',
+  'Lo que te cuesta hoy es lo que te destaca mañana.',
+  'Una semana más cumplida, un hábito más firme.'
+];
+function renderPhrase(){
+  const n = new Date();
+  const dayNum = Math.floor(new Date(n.getFullYear(), n.getMonth(), n.getDate()).getTime()/86400000);
+  document.getElementById('phraseBox').textContent = FRASES[dayNum % FRASES.length];
+}
+
+/* ---------- tendencia semanal ---------- */
+let trendMetric = 'pasos';
+function setTrend(m){ trendMetric = m; renderTrend(); }
+function renderTrend(){
+  document.querySelectorAll('#trendTabs button').forEach(b=>b.classList.toggle('on', b.dataset.m===trendMetric));
+  const colors = {pasos:'var(--cardio)', km:'var(--cardio)', gym:'var(--gym)'};
+  const weeks = [];
+  const thisWeek = startOfWeek(new Date());
+  for(let w=11; w>=0; w--){
+    const ws = new Date(thisWeek); ws.setDate(thisWeek.getDate()-w*7);
+    let sumPasos=0, daysPasos=0, km=0, gym=0;
+    for(let i=0;i<7;i++){
+      const d = new Date(ws); d.setDate(ws.getDate()+i);
+      const e = entries[fmtDate(d)];
+      if(!e) continue;
+      if(e.pasos){ sumPasos+=e.pasos; daysPasos++; }
+      if(e.cardio && e.cardio.done) km += (e.cardio.km||0);
+      if(e.gym && e.gym.done) gym++;
+    }
+    let v = trendMetric==='pasos' ? (daysPasos ? Math.round(sumPasos/daysPasos) : 0)
+          : trendMetric==='km' ? Math.round(km*10)/10 : gym;
+    weeks.push({ws, v});
+  }
+  const max = Math.max(1, ...weeks.map(w=>w.v));
+  const wrap = document.getElementById('trendChart');
+  wrap.innerHTML = '';
+  weeks.forEach(w=>{
+    const col = document.createElement('div'); col.className='trend-col';
+    const shown = trendMetric==='pasos' && w.v>=1000 ? (w.v/1000).toFixed(1)+'k' : (w.v||'');
+    const meets = trendMetric==='gym' && w.v>=settings.metaGym;
+    col.innerHTML = '<div class="trend-val">'+shown+'</div>'
+      + '<div class="trend-bar" style="height:'+Math.max(2,(w.v/max)*80)+'%;background:'+(meets?'var(--deficit)':colors[trendMetric])+'"></div>'
+      + '<div class="trend-lbl">'+w.ws.getDate()+'/'+(w.ws.getMonth()+1)+'</div>';
+    wrap.appendChild(col);
+  });
+}
+
 function renderAll(){
   renderHeader();
+  renderPhrase();
   renderStreak();
+  renderGoal();
   renderWeek();
   renderMuscleBalance();
   renderHeatmap();
   renderVoley();
   renderCardioMini();
+  renderTrend();
   renderHistory();
 }
 
-/* ---------- impresión ---------- */
-function printReport(scope){
+/* ---------- reporte (semana / mes) ---------- */
+let reportText = '';
+function buildReport(scope){
   const now = new Date();
   let start, end, label;
   if(scope==='week'){
     start = startOfWeek(now);
     end = new Date(start); end.setDate(start.getDate()+6);
-    label = 'Semana del '+start.getDate()+' al '+end.getDate()+' de '+MONTHS[end.getMonth()]+' de '+end.getFullYear();
+    label = 'Semana del '+start.getDate()+' de '+MONTHS[start.getMonth()]+' al '+end.getDate()+' de '+MONTHS[end.getMonth()]+' de '+end.getFullYear();
   } else {
     start = new Date(now.getFullYear(), now.getMonth(), 1);
     end = new Date(now.getFullYear(), now.getMonth()+1, 0);
     label = MONTHS[now.getMonth()].charAt(0).toUpperCase()+MONTHS[now.getMonth()].slice(1)+' de '+now.getFullYear();
   }
-
-  let gymDays=0, cardioKm=0, voleySessions=0, deficitDays=0, creatinaDays=0, matches=0;
+  let gymDays=0, cardioKm=0, caminataKm=0, correrKm=0, voleySessions=0, matches=0, deficitDays=0, creatinaDays=0;
+  let pasosSum=0, pasosDays=0, pasos10k=0, aguaSum=0, aguaDays=0, registrados=0, dias=0;
   const muscleCount = {};
   MUSCLES.forEach(m=>muscleCount[m.k]=0);
   const rows = [];
   let cursor = new Date(start);
   while(cursor <= end && cursor <= now){
+    dias++;
     const ds = fmtDate(cursor);
     const e = entries[ds];
     if(e){
+      registrados++;
       if(e.gym && e.gym.done){ gymDays++; (e.gym.muscles||[]).forEach(m=>muscleCount[m]=(muscleCount[m]||0)+1); }
-      if(e.cardio && e.cardio.done) cardioKm += (e.cardio.km||0);
+      if(e.cardio && e.cardio.done){
+        const km = e.cardio.km||0; cardioKm += km;
+        if(e.cardio.tipo==='correr') correrKm += km; else if(e.cardio.tipo==='caminata') caminataKm += km;
+      }
       if(e.voley && e.voley.done){ voleySessions++; if(e.voley.tipo==='partido') matches++; }
       if(e.deficit) deficitDays++;
       if(e.creatina) creatinaDays++;
+      if(e.pasos){ pasosSum+=e.pasos; pasosDays++; if(e.pasos>=10000) pasos10k++; }
+      if(e.agua){ aguaSum+=e.agua; aguaDays++; }
       rows.push({ds, e});
     }
     cursor.setDate(cursor.getDate()+1);
   }
+  const pasosProm = pasosDays ? Math.round(pasosSum/pasosDays) : 0;
+  const aguaProm = aguaDays ? (aguaSum/aguaDays) : 0;
+  const stats = [
+    [registrados+'/'+dias,'Días registrados'],
+    [gymDays,'Días de gym'],
+    [cardioKm.toFixed(1)+' km','Cardio total'],
+    [deficitDays+'/'+dias,'Días con déficit'],
+    [voleySessions+(matches?' ('+matches+' partidos)':''),'Sesiones vóley'],
+    [creatinaDays+'/'+dias,'Días con creatina'],
+    [pasosDays?pasosProm.toLocaleString('es-AR'):'—','Pasos promedio'],
+    [pasos10k+'/'+dias,'Días con 10.000 pasos'],
+    [aguaDays?aguaProm.toFixed(1)+' L':'—','Agua promedio']
+  ];
 
-  let html = '<h1 class="pr-title">Bitácora de entrenamiento</h1>';
-  html += '<div class="pr-range">'+label+'</div>';
-  html += '<div class="pr-stats">';
-  [
-    [gymDays,'Días de gym'], [cardioKm.toFixed(1)+' km','Cardio total'],
-    [voleySessions,'Sesiones vóley'], [matches,'Partidos'],
-    [deficitDays,'Días con déficit'], [creatinaDays,'Días con creatina']
-  ].forEach(s=>{ html += '<div class="pr-stat"><div class="v">'+s[0]+'</div><div class="l">'+s[1]+'</div></div>'; });
+  let html = '<h1 class="pr-title">Bitácora de entrenamiento</h1><div class="pr-range">'+label+'</div><div class="pr-stats">';
+  stats.forEach(st=>{ html += '<div class="pr-stat"><div class="v">'+st[0]+'</div><div class="l">'+st[1]+'</div></div>'; });
   html += '</div>';
-
-  html += '<div class="pr-section-title">Balance muscular del período</div>';
-  html += '<table class="pr-table"><thead><tr><th>Músculo</th><th>Sesiones</th></tr></thead><tbody>';
+  if(caminataKm||correrKm){
+    html += '<div class="pr-range" style="margin-top:-8px">Cardio: caminata '+caminataKm.toFixed(1)+' km · correr '+correrKm.toFixed(1)+' km</div>';
+  }
+  html += '<div class="pr-section-title">Músculos trabajados</div><table class="pr-table"><thead><tr><th>Músculo</th><th>Sesiones</th></tr></thead><tbody>';
   MUSCLES.forEach(m=>{ html += '<tr><td>'+m.k+'</td><td>'+(muscleCount[m.k]||0)+'</td></tr>'; });
-  html += '</tbody></table>';
-
-  html += '<div class="pr-section-title">Registro diario</div>';
+  html += '</tbody></table><div class="pr-section-title">Registro diario</div>';
   if(rows.length===0){
     html += '<p style="color:#777;font-size:12px;">No hay días registrados en este período.</p>';
   } else {
-    html += '<table class="pr-table"><thead><tr><th>Fecha</th><th>Déficit</th><th>Creatina</th><th>Cardio</th><th>Gym</th><th>Vóley</th></tr></thead><tbody>';
+    html += '<table class="pr-table"><thead><tr><th>Fecha</th><th>Déf.</th><th>Cardio</th><th>Gym</th><th>Extras</th></tr></thead><tbody>';
     rows.forEach(r=>{
       const e = r.e;
-      html += '<tr>';
-      html += '<td>'+r.ds+'</td>';
-      html += '<td>'+(e.deficit?'sí':'—')+'</td>';
-      html += '<td>'+(e.creatina?'sí':'—')+'</td>';
-      html += '<td>'+((e.cardio&&e.cardio.done)?e.cardio.km+' km':'—')+'</td>';
-      html += '<td>'+((e.gym&&e.gym.done)?(e.gym.muscles||[]).join(', '):'—')+'</td>';
-      html += '<td>'+((e.voley&&e.voley.done)?(e.voley.tipo==='partido'?'partido':'entreno'):'—')+'</td>';
-      html += '</tr>';
+      const extras = [];
+      if(e.creatina) extras.push('creatina');
+      if(e.voley&&e.voley.done) extras.push('vóley '+(e.voley.tipo==='partido'?'partido':'entreno'));
+      if(e.pasos) extras.push(e.pasos.toLocaleString('es-AR')+' pasos');
+      if(e.agua) extras.push(e.agua+' L agua');
+      if(e.nota) extras.push('nota: '+esc(e.nota));
+      const cardio = (e.cardio&&e.cardio.done) ? ((e.cardio.tipo&&e.cardio.tipo!=='otro'?e.cardio.tipo+' ':'')+e.cardio.km+' km') : '—';
+      const gym = (e.gym&&e.gym.done) ? ((e.gym.muscles||[]).join(', ')||'sí') : '—';
+      html += '<tr><td>'+r.ds.slice(5)+'</td><td>'+(e.deficit?'sí':'—')+'</td><td>'+cardio+'</td><td>'+gym+'</td><td>'+(extras.join(', ')||'—')+'</td></tr>';
     });
     html += '</tbody></table>';
   }
 
-  document.getElementById('printReport').innerHTML = html;
-  window.print();
+  // versión texto para copiar / WhatsApp
+  let t = 'BITÁCORA — '+label+'\n';
+  stats.forEach(st=>{ t += '• '+st[1]+': '+st[0]+'\n'; });
+  if(caminataKm||correrKm) t += '• Cardio: caminata '+caminataKm.toFixed(1)+' km, correr '+correrKm.toFixed(1)+' km\n';
+  t += '• Músculos: '+MUSCLES.filter(m=>muscleCount[m.k]).map(m=>m.k+' x'+muscleCount[m.k]).join(', ')+'\n';
+  reportText = t;
+  return html;
+}
+function printReport(scope){
+  document.getElementById('printReport').innerHTML = buildReport(scope);
+  const ov = document.getElementById('reportOverlay');
+  ov.classList.add('open'); ov.scrollTop = 0;
+}
+function closeReport(){ document.getElementById('reportOverlay').classList.remove('open'); }
+async function copyReport(){
+  try{ await navigator.clipboard.writeText(reportText); alert('Resumen copiado ✓'); }
+  catch(e){ prompt('Copiá el resumen:', reportText); }
 }
 
 /* ---------- init ---------- */
 async function init(){
   await loadEntries();
+  await loadSettings();
   buildMuscleChips();
   document.getElementById('entryDate').value = todayStr();
   document.getElementById('entryDate').addEventListener('change', (ev)=>{
